@@ -1,0 +1,545 @@
+[
+ {
+  "inputs": [],
+  "stateMutability": "nonpayable",
+  "type": "constructor"
+ },
+ {
+  "inputs": [],
+  "name": "AlreadyBid",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "AlreadyJoined",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "BiddingClosed",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "InvalidKMSSignatures",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "NoOpenRound",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "NotHost",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "NotJoined",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "RoundFull",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "RoundStillOpen",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "bytes32",
+    "name": "handle",
+    "type": "bytes32"
+   },
+   {
+    "internalType": "address",
+    "name": "sender",
+    "type": "address"
+   }
+  ],
+  "name": "SenderNotAllowedToUseHandle",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "WrongPhase",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "ZamaProtocolUnsupported",
+  "type": "error"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "id",
+    "type": "uint256"
+   },
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "player",
+    "type": "address"
+   }
+  ],
+  "name": "BidPlaced",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "player",
+    "type": "address"
+   }
+  ],
+  "name": "Joined",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": false,
+    "internalType": "bytes32[]",
+    "name": "handlesList",
+    "type": "bytes32[]"
+   },
+   {
+    "indexed": false,
+    "internalType": "bytes",
+    "name": "abiEncodedCleartexts",
+    "type": "bytes"
+   }
+  ],
+  "name": "PublicDecryptionVerified",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "id",
+    "type": "uint256"
+   },
+   {
+    "indexed": false,
+    "internalType": "bytes32",
+    "name": "highBid",
+    "type": "bytes32"
+   },
+   {
+    "indexed": false,
+    "internalType": "bytes32",
+    "name": "leader",
+    "type": "bytes32"
+   },
+   {
+    "indexed": false,
+    "internalType": "bytes32",
+    "name": "value",
+    "type": "bytes32"
+   }
+  ],
+  "name": "RoundClosing",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "id",
+    "type": "uint256"
+   },
+   {
+    "indexed": false,
+    "internalType": "string",
+    "name": "lot",
+    "type": "string"
+   },
+   {
+    "indexed": false,
+    "internalType": "uint64",
+    "name": "deadline",
+    "type": "uint64"
+   }
+  ],
+  "name": "RoundOpened",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "id",
+    "type": "uint256"
+   },
+   {
+    "indexed": false,
+    "internalType": "address",
+    "name": "winner",
+    "type": "address"
+   },
+   {
+    "indexed": false,
+    "internalType": "uint64",
+    "name": "winningBid",
+    "type": "uint64"
+   },
+   {
+    "indexed": false,
+    "internalType": "uint64",
+    "name": "value",
+    "type": "uint64"
+   }
+  ],
+  "name": "RoundSettled",
+  "type": "event"
+ },
+ {
+  "inputs": [],
+  "name": "MAX_BIDDERS",
+  "outputs": [
+   {
+    "internalType": "uint8",
+    "name": "",
+    "type": "uint8"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "STARTING_CHIPS",
+  "outputs": [
+   {
+    "internalType": "uint64",
+    "name": "",
+    "type": "uint64"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "VALUE_FLOOR",
+  "outputs": [
+   {
+    "internalType": "uint64",
+    "name": "",
+    "type": "uint64"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "VALUE_RANGE",
+  "outputs": [
+   {
+    "internalType": "uint64",
+    "name": "",
+    "type": "uint64"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "externalEuint64",
+    "name": "encryptedBid",
+    "type": "bytes32"
+   },
+   {
+    "internalType": "bytes",
+    "name": "inputProof",
+    "type": "bytes"
+   }
+  ],
+  "name": "bid",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "address",
+    "name": "player",
+    "type": "address"
+   }
+  ],
+  "name": "chipsOf",
+  "outputs": [
+   {
+    "internalType": "euint64",
+    "name": "",
+    "type": "bytes32"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "id",
+    "type": "uint256"
+   }
+  ],
+  "name": "close",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "confidentialProtocolId",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   },
+   {
+    "internalType": "address",
+    "name": "",
+    "type": "address"
+   }
+  ],
+  "name": "hasBid",
+  "outputs": [
+   {
+    "internalType": "bool",
+    "name": "",
+    "type": "bool"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "host",
+  "outputs": [
+   {
+    "internalType": "address",
+    "name": "",
+    "type": "address"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "join",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "address",
+    "name": "",
+    "type": "address"
+   }
+  ],
+  "name": "joined",
+  "outputs": [
+   {
+    "internalType": "bool",
+    "name": "",
+    "type": "bool"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "openRound",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "string",
+    "name": "lot",
+    "type": "string"
+   },
+   {
+    "internalType": "uint64",
+    "name": "durationSeconds",
+    "type": "uint64"
+   }
+  ],
+  "name": "openRoundFor",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "id",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "roundCount",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "id",
+    "type": "uint256"
+   }
+  ],
+  "name": "roundHandles",
+  "outputs": [
+   {
+    "internalType": "bytes32",
+    "name": "highBid",
+    "type": "bytes32"
+   },
+   {
+    "internalType": "bytes32",
+    "name": "leader",
+    "type": "bytes32"
+   },
+   {
+    "internalType": "bytes32",
+    "name": "value",
+    "type": "bytes32"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "id",
+    "type": "uint256"
+   }
+  ],
+  "name": "roundInfo",
+  "outputs": [
+   {
+    "internalType": "string",
+    "name": "lot",
+    "type": "string"
+   },
+   {
+    "internalType": "uint64",
+    "name": "deadline",
+    "type": "uint64"
+   },
+   {
+    "internalType": "enum LiqBid.Phase",
+    "name": "phase",
+    "type": "uint8"
+   },
+   {
+    "internalType": "uint8",
+    "name": "bidders",
+    "type": "uint8"
+   },
+   {
+    "internalType": "address",
+    "name": "winner",
+    "type": "address"
+   },
+   {
+    "internalType": "uint64",
+    "name": "winningBid",
+    "type": "uint64"
+   },
+   {
+    "internalType": "uint64",
+    "name": "value",
+    "type": "uint64"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "id",
+    "type": "uint256"
+   },
+   {
+    "internalType": "bytes",
+    "name": "cleartexts",
+    "type": "bytes"
+   },
+   {
+    "internalType": "bytes",
+    "name": "decryptionProof",
+    "type": "bytes"
+   }
+  ],
+  "name": "settle",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ }
+]
