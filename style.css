@@ -1,0 +1,29 @@
+:root { --paper:#FAF8F4; --ink:#1C1B19; --muted:#5E5A54; --rule:#DCD6CC; --accent:#8C2F1F; --code:#F1EDE6;
+  --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:40px; }
+@media (prefers-color-scheme: dark) { :root { --paper:#151413; --ink:#ECE8E1; --muted:#A39D94; --rule:#2E2B28; --accent:#E08A75; --code:#1E1C1A; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 'Public Sans', system-ui, sans-serif; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 var(--s3); }
+header { padding-top: var(--s5); }
+.kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 13px; color: var(--muted); margin: 0; }
+h1 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 72px; line-height: 1; margin: var(--s2) 0;
+  border-left: 8px solid var(--accent); padding-left: var(--s3); }
+h2 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 28px; margin: 0 0 var(--s2); }
+.lead { font-size: 20px; max-width: 640px; }
+.panel { border-top: 1px solid var(--rule); padding: var(--s4) 0; }
+.muted { color: var(--muted); }
+.row { display: flex; gap: var(--s2); flex-wrap: wrap; align-items: center; }
+button { font: 600 15px 'Public Sans', sans-serif; padding: 10px 16px; border: 1px solid var(--accent); background: var(--accent);
+  color: var(--paper); border-radius: 4px; cursor: pointer; }
+button:disabled { opacity: .4; cursor: not-allowed; }
+button.secondary { background: transparent; color: var(--accent); }
+input { font: 16px 'JetBrains Mono', monospace; padding: 9px 12px; border: 1px solid var(--rule); background: var(--code);
+  color: var(--ink); border-radius: 4px; width: 200px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; width: 40%; }
+#history th { width: auto; }
+.num { font-family: 'JetBrains Mono', monospace; }
+.log { font: 13px/1.5 'JetBrains Mono', monospace; color: var(--muted); white-space: pre-wrap; min-height: 2em; }
+a { color: var(--accent); }
+footer { border-top: 1px solid var(--rule); padding: var(--s4) var(--s3) var(--s5); font-size: 14px; color: var(--muted); }
