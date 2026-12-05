@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>liqbid — a sealed-bid liquidation auction game with encrypted bids</title>
+  <meta name="description" content="liqbid is an on-chain game on Sepolia: bid encrypted chips for a liquidated position whose value is hidden even from the host. Built with FHEVM fully homomorphic encryption.">
+  <link rel="canonical" href="https://prafullj0shi.github.io/liqbid-app/">
+  <meta property="og:title" content="liqbid — sealed-bid liquidation auctions with encrypted bids">
+  <meta property="og:description" content="Bid encrypted chips for a liquidated position whose value nobody knows until the round settles. FHEVM on Sepolia.">
+  <meta property="og:image" content="https://prafullj0shi.github.io/liqbid-app/assets/social-preview.png">
+  <meta property="og:url" content="https://prafullj0shi.github.io/liqbid-app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Public+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.zama.org/relayer-sdk-js/0.4.1/relayer-sdk-js.umd.cjs" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.16.0/dist/ethers.umd.min.js"></script>
+</head>
+<body>
+  <header class="wrap">
+    <p class="kicker">Sepolia testnet · encrypted on chain with FHEVM</p>
+    <h1>liqbid</h1>
+    <p class="lead">A position just got liquidated. Its collateral goes to the highest sealed bid.
+      Nobody can see the bids, and nobody, not even the host, knows what the lot is worth until the
+      round settles. Bid too much and you win the lot and lose chips.</p>
+  </header>
+
+  <main class="wrap">
+    <section class="panel" id="wallet">
+      <h2>1 · Your seat</h2>
+      <p id="who" class="muted">Not connected.</p>
+      <div class="row">
+        <button id="connect">Connect wallet</button>
+        <button id="join" disabled>Take 1,000 chips</button>
+        <button id="reveal" disabled>Show my chips</button>
+      </div>
+      <p class="num" id="chips">chips: hidden</p>
+    </section>
+
+    <section class="panel" id="round">
+      <h2>2 · The lot</h2>
+      <table>
+        <tbody>
+          <tr><th>Round</th><td class="num" id="r-id">–</td></tr>
+          <tr><th>Liquidated position</th><td id="r-lot">–</td></tr>
+          <tr><th>Bidding closes</th><td class="num" id="r-deadline">–</td></tr>
+          <tr><th>Sealed bids</th><td class="num" id="r-bidders">–</td></tr>
+          <tr><th>Lot value</th><td class="num" id="r-value">encrypted: between 500 and 1,523 chips</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel" id="bid">
+      <h2>3 · Seal a bid</h2>
+      <p class="muted">Your bid is encrypted in this browser before it leaves. A bid above your stack
+        counts as zero, and nobody can tell that either. One bid per round.</p>
+      <div class="row">
+        <input id="amount" type="number" min="1" max="1000" step="1" placeholder="chips, e.g. 640" aria-label="Bid in chips">
+        <button id="place" disabled>Encrypt and bid</button>
+      </div>
+    </section>
+
+    <section class="panel" id="settle">
+      <h2>4 · Settle</h2>
+      <p class="muted">After the deadline anyone can close the round. The winning bid, the winner and
+        the lot value are decrypted by the threshold key network and checked on chain.</p>
+      <div class="row"><button id="close" disabled>Close and settle</button></div>
+      <p id="result" class="num"></p>
+    </section>
+
+    <section class="panel">
+      <h2>History</h2>
+      <table id="history"><thead><tr><th>Round</th><th>Lot</th><th>Winner</th><th>Paid</th><th>Worth</th><th>Result</th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <p id="log" class="log" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer class="wrap">
+    <p>Contracts: <a href="https://github.com/PrafullJ0shi/liqbid">github.com/PrafullJ0shi/liqbid</a> ·
+      App: <a href="https://github.com/PrafullJ0shi/liqbid-app">github.com/PrafullJ0shi/liqbid-app</a> ·
+      <span id="contract-link"></span></p>
+    <p>This project is not audited, endorsed or operated by Zama. Use at your own risk.
+      Testnet only; chips have no value. Built by Prafull Joshi with AI-assisted coding.</p>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
